@@ -34,7 +34,7 @@ mapfile -t NETWORKS < samples/networks.txt
 TODAY="$(date +%d.%m.%yT%H:%M:%S%Z)"
 
 for net in "${NETWORKS[@]}"; do
-    NETNAME=$(echo $net | tr -s '/' '-')
+    NETNAME=$(echo "$net" | tr -s '/' '-')
     # requires sudo
     nmap "$net" -T4 -O -F --host-timeout 30s -oX nmap-"$NETNAME".xml
     # does not require sudo
@@ -42,5 +42,5 @@ for net in "${NETWORKS[@]}"; do
 done
 
 python3 netbox-scanner.py nmap
-tar -czvf scans/nmap-"$TODAY".tar.gz *.xml
-rm -rf *.xml
+tar -czvf scans/nmap-"$TODAY".tar.gz -- ./*.xml
+rm -rf -- ./*.xml
