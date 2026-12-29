@@ -1,4 +1,8 @@
 # netbox-scanner
+
+> [!IMPORTANT]
+> **This repository is archived and no longer maintained.** I have not used NetBox in several years, so this project is no longer actively developed, tested against current NetBox releases, or receiving dependency updates. The code remains available as-is under the [MIT License](LICENSE) — feel free to fork and maintain your own version.
+
 A scanner util for [NetBox](https://netbox.readthedocs.io/en/stable/), because certain networks can be updated *automagically*.  netbox-scanner aims to create, update, and delete hosts (`/32`) in NetBox, either discovered by network scans and synchronized from other sources.
 
 > I know it's no more a scanner since version 2, because the focus now is to synchronize different databases to NetBox, so a better name would be `netbox-sync`.
