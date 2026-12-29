@@ -18,7 +18,6 @@ class Nmap(object):
         return self.scan_results
 
     def run(self):
-        self.scan()
         for k,v in self.scan().items():
             try:
                 self.hosts.append((
